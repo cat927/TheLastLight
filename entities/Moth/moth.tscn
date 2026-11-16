@@ -156,7 +156,11 @@ z_index = 6
 
 [node name="Attack" type="Area2D" parent="." unique_id=2036123470]
 
-[node name="Target Range" type="Area2D" parent="." unique_id=435798177]
+[node name="Visual" type="Area2D" parent="." unique_id=435798177]
 
 [connection signal="body_entered" from="Attack Range" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="Attack Range" to="." method="_on_area_2d_body_exited"]
+[connection signal="body_entered" from="Attack" to="." method="_on_attack_body_entered"]
+[connection signal="body_exited" from="Attack" to="." method="_on_attack_body_exited"]
+[connection signal="body_entered" from="Visual" to="." method="_on_target_range_body_entered"]
+[connection signal="body_exited" from="Visual" to="." method="_on_target_range_body_exited"]

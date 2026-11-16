@@ -1,16 +1,44 @@
 extends CharacterBody2D
 
+@export var TARGET: String = "Player"
+
+@export_group("Walk")
+@export var SPEED: float = 25.0
+@export var MAX_SPEED: float = 100.0
+
+@export_group("Attack")
 @export var ATTACK_CD: float = 1.0
 @export var ATTACK_TIME: float = 0.2
 @export var ATTACK_DMG: int = 1
-@export var TARGET: String = "Player"
-@export var SPEED: float = 25.0
-@export var MAX_SPEED: float = 100.0
+var attack_timer = 0.0
+var target_inside = false
+
+@export_group("Range")
+@onready var visual: Area2D = $Visual
+@export var visual_radius := 300
+
+@onready var attack_range: Area2D = $"Attack Range"
+@export var try_attack_radius := 30
+
+@onready var attack: Area2D = $Attack
+@export var attack_radius := 30
+@export var attack_arc_deg := 90
+
 const spawn_path = "Moths"
 var type = "base"
 
-var attack_timer = 0.0
-var target_inside = false
+enum Mode { IDLE, VISUAL, TRY_ATTACK, ATTACK }
+var mode : Mode = Mode.IDLE
+
+func _on_target_entered(body: Node2D, target_mode: Mode):
+	if body.is_in_group(TARGET):
+		mode = target_mode
+
+func _ready():
+	visual.body_entered.connect(_on_target_entered.bind(Mode.VISUAL))
+	visual.body_exited.connect(_on_target_entered.bind(Mode.IDLE))
+	attack_range.body_entered.connect(_on_target_entered.bind(Mode.TRY_ATTACK))
+	# attack.body_entered.connect(_on_target_entered.bind(Mode.ATTACK))
 
 func _process(delta):
 	if target_inside and attack_timer <= 0: # Attack
@@ -37,12 +65,3 @@ func _process(delta):
 		speed = move_toward(speed, 0, SPEED / 2)
 		velocity = velocity.normalized() * speed
 	move_and_slide()
-
-func _on_area_2d_body_entered(body):
-	if body.name == TARGET:
-			target_inside = true
-
-
-func _on_area_2d_body_exited(body):
-	if body.name == "Player":
-			target_inside = false
