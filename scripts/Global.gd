@@ -41,6 +41,7 @@ func spawn_enemy(enemy_name: String, x, y, type: String = "base", spawn_path: St
 	var entity = scene.instantiate()
 	entity.position = Vector2(x, y)
 	entity.type = type
-	get_tree().current_scene.get_node("entities").add_child(entity)
+	entity.name = 'moth'
+	get_tree().current_scene.get_node("entities").add_child(entity, true)
 	
 	

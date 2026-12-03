@@ -1,3 +1,10 @@
+#Weapon
+# Programer: Lucky
+#Dash
+# Programer: Flame
+
+#Last Updated: 12/3/2026
+
 extends CharacterBody2D
 
 const SPEED = 50.0
@@ -6,10 +13,17 @@ const DASH_CD = 2.0
 const DASH_SPEED = 450.0
 const DASH_TIME = 0.15
 
+@onready var mouse_pos := get_global_mouse_position()
 var dash_timer = 0.0
 var vel_slide = true
 
-@onready var sprite = $Sprite2D
+@onready var player_graphics := $AnimatedSprite2D
+@onready var weapon_sprite := $weapon
+var equipted_weapon := 'test sword'
+
+func _ready():
+	weapon_sprite.visible = true
+	weapon_sprite.animation = equipted_weapon
 
 func _physics_process(delta):
 	if global.health <= 0:
@@ -21,7 +35,7 @@ func _physics_process(delta):
 			dash_timer = DASH_TIME + DASH_CD
 		if dash_timer > DASH_CD:
 			dash_timer -= delta
-			sprite.flip_h = (sign(velocity.x) - 1) / -2
+			player_graphics.flip_h = (sign(velocity.x) - 1) / -2
 			vel_slide = false
 		else:
 			vel_slide = true
@@ -34,7 +48,7 @@ func _physics_process(delta):
 					diag = sin(deg_to_rad(45))
 			if hori and abs(velocity.x) <= MAX_SPEED:
 				if round(hori) != 0:
-					sprite.flip_h = (((round(hori) + 1) / 2) - 1) * -1
+					player_graphics.flip_h = (((round(hori) + 1) / 2) - 1) * -1
 				velocity.x += hori * SPEED * diag
 			else:
 				pass
@@ -49,4 +63,14 @@ func _physics_process(delta):
 		if speed > 0:
 			speed = move_toward(speed, 0, SPEED / 2)
 			velocity = velocity.normalized() * speed
+	weapon_sprite.look_at(mouse_pos) 
+	weapon_sprite.rotation += deg_to_rad(90)
 	move_and_slide()
+
+func _process(delta):
+	mouse_pos = get_global_mouse_position()
+
+func _unhandled_input(event):
+	if event.is_action_pressed('left_mouse'):
+		pass
+	pass

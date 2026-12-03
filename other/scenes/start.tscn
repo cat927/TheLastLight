@@ -23,6 +23,7 @@ scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_0bpdh")
 
 [node name="Timer" type="Timer" parent="." unique_id=1201341684]
+unique_name_in_owner = true
 wait_time = 0.25
 one_shot = true
 autostart = true

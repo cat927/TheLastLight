@@ -1,3 +1,6 @@
+# Programer: Lucky
+# Last updated 12/3/2026
+
 extends Node2D
 
 @onready var UI = $UI

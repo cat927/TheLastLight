@@ -1,6 +1,6 @@
 extends Label
 
-@onready var timer = $Timer
+@onready var timer = %Timer
 @onready var shown = 0
 
 func _ready():
