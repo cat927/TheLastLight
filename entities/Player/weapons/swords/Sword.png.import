@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bf4yxd2ttegjl"
-path="res://.godot/imported/Sword.png-b9da4e72cb384eeff0c705a47d2d6d4e.ctex"
+path="res://.godot/imported/Sword.png-a7ee14c254dea95667b29314c5d969ed.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://entities/Player/weapons/Sword.png"
-dest_files=["res://.godot/imported/Sword.png-b9da4e72cb384eeff0c705a47d2d6d4e.ctex"]
+source_file="res://entities/Player/weapons/swords/Sword.png"
+dest_files=["res://.godot/imported/Sword.png-a7ee14c254dea95667b29314c5d969ed.ctex"]
 
 [params]
 

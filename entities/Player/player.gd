@@ -6,24 +6,21 @@
 #Last Updated: 12/3/2026
 
 extends CharacterBody2D
+@export_group('Dash')
+@export var DASH_CD = 2.0
+@export var DASH_SPEED = 450.0
+@export var DASH_TIME = 0.15
 
-const SPEED = 50.0
-const MAX_SPEED = 150.0
-const DASH_CD = 2.0
-const DASH_SPEED = 450.0
-const DASH_TIME = 0.15
+@export_group('Walk')
+@export var SPEED = 50.0
+@export var MAX_SPEED = 150.0
 
 @onready var mouse_pos := get_global_mouse_position()
 var dash_timer = 0.0
 var vel_slide = true
 
 @onready var player_graphics := $AnimatedSprite2D
-@onready var weapon_sprite := $weapon
-var equipted_weapon := 'test sword'
-
-func _ready():
-	weapon_sprite.visible = true
-	weapon_sprite.animation = equipted_weapon
+@onready var weapon_sprite := $pivot/weapon
 
 func _physics_process(delta):
 	if global.health <= 0:
@@ -63,14 +60,4 @@ func _physics_process(delta):
 		if speed > 0:
 			speed = move_toward(speed, 0, SPEED / 2)
 			velocity = velocity.normalized() * speed
-	weapon_sprite.look_at(mouse_pos) 
-	weapon_sprite.rotation += deg_to_rad(90)
 	move_and_slide()
-
-func _process(delta):
-	mouse_pos = get_global_mouse_position()
-
-func _unhandled_input(event):
-	if event.is_action_pressed('left_mouse'):
-		pass
-	pass
