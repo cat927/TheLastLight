@@ -95,7 +95,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_vpysy")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"bite",
 "speed": 8.0
 }, {
@@ -143,20 +143,28 @@ animations = [{
 [node name="moth" type="CharacterBody2D" unique_id=683166015]
 motion_mode = 1
 script = ExtResource("1_el0xg")
+ATTACK_CD = 0.3
+ATTACK_DMG = 999999
+visual_radius = 350
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=908056338]
 z_index = 5
 position = Vector2(0, -16)
 sprite_frames = SubResource("SpriteFrames_l5guw")
-animation = &"walk"
-frame_progress = 0.13443634
+animation = &"idle"
 
 [node name="Attack Range" type="Area2D" parent="." unique_id=350599757]
 z_index = 6
 
+[node name="Hitbox" type="CollisionShape2D" parent="Attack Range" unique_id=947160443]
+
 [node name="Attack" type="Area2D" parent="." unique_id=2036123470]
 
+[node name="Hitbox" type="CollisionShape2D" parent="Attack" unique_id=721565561]
+
 [node name="Visual" type="Area2D" parent="." unique_id=435798177]
+
+[node name="Hitbox" type="CollisionShape2D" parent="Visual" unique_id=1441820348]
 
 [connection signal="body_entered" from="Attack Range" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="Attack Range" to="." method="_on_area_2d_body_exited"]

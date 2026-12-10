@@ -7,11 +7,11 @@
 
 extends CharacterBody2D
 
-const SPEED = 50.0
-const MAX_SPEED = 150.0
-const DASH_CD = 2.0
-const DASH_SPEED = 450.0
-const DASH_TIME = 0.15
+@export var SPEED = 50.0
+@export var MAX_SPEED = 150.0
+@export var DASH_CD = 2.0
+@export var DASH_SPEED = 450.0
+@export var DASH_TIME = 0.15
 
 @onready var mouse_pos := get_global_mouse_position()
 var dash_timer = 0.0

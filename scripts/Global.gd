@@ -1,6 +1,7 @@
 extends Node
 
 #Global varibles are accessed by Global.var_name
+var FPS:= Engine.get_max_fps()
 var maxHealth: int = 12
 var health: int = 12
 var mana: int = 20
