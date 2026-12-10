@@ -1,18 +1,19 @@
 [gd_scene format=4 uid="uid://c5xync1vlx81l"]
 
-[ext_resource type="Script" uid="uid://c0blikjnp1ovg" path="res://scripts/World.gd" id="1_q8vyg"]
-[ext_resource type="Script" uid="uid://bfn2irmj2lbfd" path="res://entities/Player/player.gd" id="2_1hcal"]
-[ext_resource type="Texture2D" uid="uid://d2pryo6ekmf14" path="res://entities/Player/PixelKnight.png" id="3_oiban"]
-[ext_resource type="Texture2D" uid="uid://bf4yxd2ttegjl" path="res://entities/Player/weapons/Sword.png" id="4_1hcal"]
-[ext_resource type="Script" uid="uid://dhb6acmii7vqa" path="res://scripts/camera.gd" id="5_c6em1"]
-[ext_resource type="Texture2D" uid="uid://cap1olocvlbcm" path="res://other/assets/tile_set.png" id="5_q8vyg"]
-[ext_resource type="Script" uid="uid://bmeip36j0nhjo" path="res://UI/progress_bar/progress_bar.gd" id="7_a2ynw"]
-[ext_resource type="Texture2D" uid="uid://cwd4s8l5ibqkv" path="res://UI/pause_menu/pause_menu.png" id="8_1jd3o"]
-[ext_resource type="Texture2D" uid="uid://bl6jhjiuklpgx" path="res://UI/title_screen/titleScreenButtons.png" id="9_1hcal"]
-[ext_resource type="Script" uid="uid://c2kx7677tjcfv" path="res://UI/pause_menu/pause_menu.gd" id="9_kk0wc"]
+[ext_resource type="Script" uid="uid://c0blikjnp1ovg" path="res://scripts/World.gd" id="1_syua8"]
+[ext_resource type="Script" uid="uid://bfn2irmj2lbfd" path="res://entities/Player/player.gd" id="2_d1s1n"]
+[ext_resource type="Texture2D" uid="uid://d2pryo6ekmf14" path="res://entities/Player/PixelKnight.png" id="3_vvtdp"]
+[ext_resource type="Script" uid="uid://dpn46rsrlkfpp" path="res://entities/Player/weapons/weapon_pivot.gd" id="4_syua8"]
+[ext_resource type="Script" uid="uid://dhb6acmii7vqa" path="res://scripts/camera.gd" id="5_0ieam"]
+[ext_resource type="Resource" uid="uid://c3ukee13hsd53" path="res://entities/Player/weapons/swords/sword.tres" id="5_d1s1n"]
+[ext_resource type="Texture2D" uid="uid://cap1olocvlbcm" path="res://other/assets/tile_set.png" id="6_b82y2"]
+[ext_resource type="Script" uid="uid://bmeip36j0nhjo" path="res://UI/progress_bar/progress_bar.gd" id="7_cugd0"]
+[ext_resource type="Texture2D" uid="uid://cwd4s8l5ibqkv" path="res://UI/pause_menu/pause_menu.png" id="8_xl6jg"]
+[ext_resource type="Script" uid="uid://c2kx7677tjcfv" path="res://UI/pause_menu/pause_menu.gd" id="9_6x50j"]
+[ext_resource type="Texture2D" uid="uid://bl6jhjiuklpgx" path="res://UI/title_screen/titleScreenButtons.png" id="10_jo0q7"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_q8vyg"]
-atlas = ExtResource("3_oiban")
+atlas = ExtResource("3_vvtdp")
 region = Rect2(0, 0, 480, 480)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_hsm5t"]
@@ -29,23 +30,12 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l5guw"]
 size = Vector2(20.002764, 40.042778)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_oiban"]
-atlas = ExtResource("4_1hcal")
-region = Rect2(64, 0, 64, 64)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_jyv41"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_oiban")
-}],
-"loop": 1,
-"name": &"test sword",
-"speed": 5.0
-}]
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hsm5t"]
+radius = 2.020483
+height = 14.479942
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1hcal"]
-texture = ExtResource("5_q8vyg")
+texture = ExtResource("6_b82y2")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 1:0/0 = 0
@@ -70,26 +60,27 @@ bg_color = Color(0, 0, 0, 1)
 bg_color = Color(0.030050145, 0.45763612, 0.9999998, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hsm5t"]
-atlas = ExtResource("9_1hcal")
+atlas = ExtResource("10_jo0q7")
 region = Rect2(139, 22, 42, 20)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mgrm8"]
-atlas = ExtResource("9_1hcal")
+atlas = ExtResource("10_jo0q7")
 region = Rect2(203, 22, 42, 20)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1hcal"]
-atlas = ExtResource("9_1hcal")
+atlas = ExtResource("10_jo0q7")
 region = Rect2(7, 22, 50, 20)
 
 [node name="game" type="Node2D" unique_id=1708038689]
 process_mode = 1
-script = ExtResource("1_q8vyg")
+script = ExtResource("1_syua8")
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=673504304]
 unique_name_in_owner = true
 z_index = 99
+position = Vector2(95.945, 0)
 motion_mode = 1
-script = ExtResource("2_1hcal")
+script = ExtResource("2_d1s1n")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=537658388]
 scale = Vector2(0.125, 0.125)
@@ -99,21 +90,33 @@ sprite_frames = SubResource("SpriteFrames_hsm5t")
 position = Vector2(0.0047597885, 0.012417793)
 shape = SubResource("RectangleShape2D_l5guw")
 
-[node name="weapon" type="AnimatedSprite2D" parent="Player" unique_id=2109700052]
-scale = Vector2(0.75, 0.75)
-sprite_frames = SubResource("SpriteFrames_jyv41")
-animation = &"test sword"
-frame_progress = 0.2240296
-offset = Vector2(0, -50)
+[node name="pivot" type="Marker2D" parent="Player" unique_id=1213312172]
+script = ExtResource("4_syua8")
+current_weapon = ExtResource("5_d1s1n")
+
+[node name="SwordSprite2D" type="Sprite2D" parent="Player/pivot" unique_id=1743184708]
+
+[node name="Hitbox" type="Area2D" parent="Player/pivot" unique_id=728531702]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/pivot/Hitbox" unique_id=648259458]
+shape = SubResource("CapsuleShape2D_hsm5t")
 
 [node name="Camera" type="Camera2D" parent="." unique_id=1336055152]
 z_index = 4096
 zoom = Vector2(1.8, 1.8)
+<<<<<<< HEAD:other/scenes/game.tscn
 limit_left = -1280
 limit_top = -1280
 limit_right = 1280
 limit_bottom = 1280
 script = ExtResource("5_c6em1")
+=======
+limit_left = -640
+limit_top = -640
+limit_right = 640
+limit_bottom = 640
+script = ExtResource("5_0ieam")
+>>>>>>> 2f7506686a900280b7602f5d54e4bf536fb088de:other/scenes/areas/game.tscn
 
 [node name="TileMap" type="Node2D" parent="." unique_id=2079944831]
 
@@ -135,7 +138,7 @@ theme_override_styles/background = SubResource("StyleBoxFlat_l5guw")
 theme_override_styles/fill = SubResource("StyleBoxFlat_gbvrx")
 step = 1.0
 show_percentage = false
-script = ExtResource("7_a2ynw")
+script = ExtResource("7_cugd0")
 
 [node name="CenterContainer" type="CenterContainer" parent="UI" unique_id=174774704]
 anchors_preset = 15
@@ -149,8 +152,8 @@ process_mode = 3
 visible = false
 z_index = 1
 layout_mode = 2
-texture = ExtResource("8_1jd3o")
-script = ExtResource("9_kk0wc")
+texture = ExtResource("8_xl6jg")
+script = ExtResource("9_6x50j")
 
 [node name="exit" type="TextureButton" parent="UI/CenterContainer/pause_menu" unique_id=1505430656]
 z_index = 2

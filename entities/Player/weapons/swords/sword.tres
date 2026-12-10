@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://c3ukee13hsd53"]
+
+[ext_resource type="Script" uid="uid://bwjnhdgbgy7xp" path="res://entities/Player/weapons/weapon_data.gd" id="1_0fn7u"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_0fn7u"]
+load_path = "res://.godot/imported/Sword.png-a7ee14c254dea95667b29314c5d969ed.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ta6kh"]
+atlas = SubResource("CompressedTexture2D_0fn7u")
+region = Rect2(26, 7, 13, 50)
+
+[resource]
+script = ExtResource("1_0fn7u")
+texture = SubResource("AtlasTexture_ta6kh")
+metadata/_custom_type_script = "uid://bwjnhdgbgy7xp"
