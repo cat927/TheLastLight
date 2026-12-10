@@ -20,7 +20,9 @@ var dash_timer = 0.0
 var vel_slide = true
 
 @onready var player_graphics := $AnimatedSprite2D
-@onready var weapon_sprite := $pivot/weapon
+@onready var weapon_sprite := $pivot
+
+var attacking: bool = false
 
 func _physics_process(delta):
 	if global.health <= 0:
@@ -61,3 +63,10 @@ func _physics_process(delta):
 			speed = move_toward(speed, 0, SPEED / 2)
 			velocity = velocity.normalized() * speed
 	move_and_slide()
+
+func _unhandled_input(event):
+	if event.is_action_pressed("left_mouse"):
+		if !attacking:
+			weapon_sprite._swing()
+			attacking = true
+			

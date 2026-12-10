@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://d2pryo6ekmf14" path="res://entities/Player/PixelKnight.png" id="3_vvtdp"]
 [ext_resource type="Script" uid="uid://dpn46rsrlkfpp" path="res://entities/Player/weapons/weapon_pivot.gd" id="4_syua8"]
 [ext_resource type="Script" uid="uid://dhb6acmii7vqa" path="res://scripts/camera.gd" id="5_0ieam"]
+[ext_resource type="Resource" uid="uid://c3ukee13hsd53" path="res://entities/Player/weapons/swords/sword.tres" id="5_d1s1n"]
 [ext_resource type="Texture2D" uid="uid://cap1olocvlbcm" path="res://other/assets/tile_set.png" id="6_b82y2"]
 [ext_resource type="Script" uid="uid://bmeip36j0nhjo" path="res://UI/progress_bar/progress_bar.gd" id="7_cugd0"]
 [ext_resource type="Texture2D" uid="uid://cwd4s8l5ibqkv" path="res://UI/pause_menu/pause_menu.png" id="8_xl6jg"]
@@ -77,6 +78,7 @@ script = ExtResource("1_syua8")
 [node name="Player" type="CharacterBody2D" parent="." unique_id=673504304]
 unique_name_in_owner = true
 z_index = 99
+position = Vector2(95.945, 0)
 motion_mode = 1
 script = ExtResource("2_d1s1n")
 
@@ -90,8 +92,9 @@ shape = SubResource("RectangleShape2D_l5guw")
 
 [node name="pivot" type="Marker2D" parent="Player" unique_id=1213312172]
 script = ExtResource("4_syua8")
+current_weapon = ExtResource("5_d1s1n")
 
-[node name="Sprite2D" type="Sprite2D" parent="Player/pivot" unique_id=1743184708]
+[node name="SwordSprite2D" type="Sprite2D" parent="Player/pivot" unique_id=1743184708]
 
 [node name="Hitbox" type="Area2D" parent="Player/pivot" unique_id=728531702]
 
