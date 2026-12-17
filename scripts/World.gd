@@ -7,6 +7,9 @@ extends Node2D
 
 func _ready():
 	var starting_enemies = [['moth', 500, 0, 'base'], ['moth', -200, 0, 'base']]
+	#var starting_enemies = []
+	#for i in range(randi_range(4, 8)):
+	#	starting_enemies.append(['moth', randi_range(500, 1000) * (randi_range(0, 1) - 0.5) * 2, randi_range(500, 1000) * (randi_range(0, 1) - 0.5) * 2, 'base'])
 	for i in range(4):
 		var heart = preload("res://UI/heart/heart.tscn").instantiate()
 		heart.get_node("AnimatedSprite2D").healthID = i
