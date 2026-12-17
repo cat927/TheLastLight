@@ -13,6 +13,7 @@ var target: Node
 @export var ATTACK_TIME: float = 0.2
 @export var ATTACK_DMG: int = 1
 var attack_timer = 0.0
+var bite_time = 0.0
 
 @export_group("Range")
 @onready var visual: Area2D = $Visual
@@ -56,15 +57,18 @@ func _physics_process(delta):
 	if mode == Mode.TRY_ATTACK and attack_timer <= 0: # Attack
 		attack_timer = ATTACK_TIME + ATTACK_CD # Start attack
 		#get_tree().quit()
-		sprite.flip_h = ((int(attack.rotation_degrees) + 90) % 180 < 0)
+		sprite.flip_h = (((int(get_angle_to(target.position)) + 90)) % 180 < 0) #BROKEN FIX THIS
 		print(attack.rotation_degrees)
 		play_animation("bite", ATTACK_TIME)
-	elif attack_timer > ATTACK_CD: # Attack animation
+		bite_time = 3 / sprite.sprite_frames.get_animation_speed("bite")
+	elif attack_timer > ATTACK_CD + bite_time: # Attack animation
 		attack_timer -= delta
-		if attack_timer <= ATTACK_CD: # Finished animation, check if player can still be attacked
+		if attack_timer <= ATTACK_CD + bite_time: # Finished animation, check if player can still be attacked
 			attack.look_at(target.position)
 			if attack.overlaps_body(target):
 				global.health -= ATTACK_DMG
+	elif attack_timer > ATTACK_CD:
+		attack_timer -= delta
 	else:
 		var attack = attack_timer
 		attack_timer -= delta

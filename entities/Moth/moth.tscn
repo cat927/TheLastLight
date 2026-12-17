@@ -144,14 +144,18 @@ animations = [{
 motion_mode = 1
 script = ExtResource("1_el0xg")
 ATTACK_CD = 0.3
-ATTACK_DMG = 999999
+ATTACK_TIME = 0.5
+ATTACK_DMG = 2
 visual_radius = 350
+attack_arc_deg = 120
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=908056338]
 z_index = 5
 position = Vector2(0, -16)
 sprite_frames = SubResource("SpriteFrames_l5guw")
-animation = &"idle"
+animation = &"bite"
+frame = 6
+frame_progress = 1.0
 
 [node name="Attack Range" type="Area2D" parent="." unique_id=350599757]
 z_index = 6
