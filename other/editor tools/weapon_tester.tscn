@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://con61w1gqxugc"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_7k5x7"]
+load_path = "res://.godot/imported/Sword.png-a7ee14c254dea95667b29314c5d969ed.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0fn7u"]
+atlas = SubResource("CompressedTexture2D_7k5x7")
+region = Rect2(26, 7, 13, 50)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7k5x7"]
+radius = 3.5
+height = 39.0
+
+[node name="weapon_tester" type="Node2D" unique_id=207446386]
+
+[node name="SwordSprite2D" type="Sprite2D" parent="." unique_id=792573136]
+texture = SubResource("AtlasTexture_0fn7u")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1967107080]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=567593299]
+position = Vector2(0, -5)
+shape = SubResource("CapsuleShape2D_7k5x7")

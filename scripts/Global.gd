@@ -28,13 +28,13 @@ func show_entity_hitboxs():
 func show_attack_rangeboxes():
 	pass
 
-func _process(delta):
+func _process(_delta):
 	if Input.is_action_just_pressed("space"):
 		health -=1
 		if health < 0:
 			health = 12
 
-func spawn_enemy(enemy_name: String, x, y, type: String = "base", spawn_path: String = ""):
+func spawn_enemy(enemy_name: String, x, y, type: String = "base", _spawn_path: String = ""):
 	x = int(x)
 	y = int(y)
 	var scene = grasslands_spawns[enemy_name]

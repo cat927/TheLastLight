@@ -1,10 +1,3 @@
-#Weapon
-# Programer: Lucky
-#Dash
-# Programer: Flame
-
-#Last Updated: 12/3/2026
-
 extends CharacterBody2D
 @export_group('Dash')
 @export var DASH_CD = 2.0
