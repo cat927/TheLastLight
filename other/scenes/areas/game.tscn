@@ -31,8 +31,6 @@ animations = [{
 size = Vector2(20.002764, 40.042778)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hsm5t"]
-radius = 2.020483
-height = 14.479942
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1hcal"]
 texture = ExtResource("6_b82y2")
@@ -78,7 +76,7 @@ script = ExtResource("1_syua8")
 [node name="Player" type="CharacterBody2D" parent="." unique_id=673504304]
 unique_name_in_owner = true
 z_index = 99
-position = Vector2(95.945, 0)
+position = Vector2(100, 0)
 motion_mode = 1
 script = ExtResource("2_d1s1n")
 
@@ -91,6 +89,8 @@ position = Vector2(0.0047597885, 0.012417793)
 shape = SubResource("RectangleShape2D_l5guw")
 
 [node name="pivot" type="Marker2D" parent="Player" unique_id=1213312172]
+position = Vector2(8, 0)
+gizmo_extents = 5.0
 script = ExtResource("4_syua8")
 current_weapon = ExtResource("5_d1s1n")
 
