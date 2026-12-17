@@ -104,19 +104,11 @@ shape = SubResource("CapsuleShape2D_hsm5t")
 [node name="Camera" type="Camera2D" parent="." unique_id=1336055152]
 z_index = 4096
 zoom = Vector2(1.8, 1.8)
-<<<<<<< HEAD:other/scenes/game.tscn
 limit_left = -1280
 limit_top = -1280
 limit_right = 1280
 limit_bottom = 1280
-script = ExtResource("5_c6em1")
-=======
-limit_left = -640
-limit_top = -640
-limit_right = 640
-limit_bottom = 640
 script = ExtResource("5_0ieam")
->>>>>>> 2f7506686a900280b7602f5d54e4bf536fb088de:other/scenes/areas/game.tscn
 
 [node name="TileMap" type="Node2D" parent="." unique_id=2079944831]
 

@@ -4,17 +4,9 @@ extends CharacterBody2D
 @export var DASH_SPEED = 450.0
 @export var DASH_TIME = 0.15
 
-<<<<<<< HEAD
-@export var SPEED = 50.0
-@export var MAX_SPEED = 150.0
-@export var DASH_CD = 2.0
-@export var DASH_SPEED = 450.0
-@export var DASH_TIME = 0.15
-=======
 @export_group('Walk')
 @export var SPEED = 50.0
 @export var MAX_SPEED = 150.0
->>>>>>> 2f7506686a900280b7602f5d54e4bf536fb088de
 
 @onready var mouse_pos := get_global_mouse_position()
 var dash_timer = 0.0
